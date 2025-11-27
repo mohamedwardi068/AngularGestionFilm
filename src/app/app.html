@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Gestion des Produits</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- LEFT SIDE -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/lfilms">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" 
+             role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Produits
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+            <!-- only ADMIN can see Ajouter -->
+            <li>
+              <a *ngIf="authService.isAdmin()" class="dropdown-item" routerLink="/add-Films">
+                Ajouter
+              </a>
+            </li>
+
+            <li><a class="dropdown-item" routerLink="/lfilms">Lister</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- RIGHT SIDE -->
+      <ul class="navbar-nav ms-auto m-2">
+
+        <!-- username -->
+        <li class="nav-item mx-3" *ngIf="authService.isloggedIn">
+          <span class="nav-link fw-bold">{{ authService.loggedUser }}</span>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Menu
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+            <!-- SHOW LOGIN ONLY IF NOT LOGGED -->
+            <li *ngIf="!authService.isloggedIn">
+              <a class="dropdown-item" routerLink="/login">Login</a>
+            </li>
+
+            <!-- SHOW LOGOUT ONLY IF LOGGED -->
+            <li *ngIf="authService.isloggedIn">
+              <a class="dropdown-item" (click)="onLogout()">Logout</a>
+            </li>
+
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+          </ul>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
